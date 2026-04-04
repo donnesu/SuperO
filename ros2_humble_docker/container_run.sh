@@ -19,8 +19,7 @@ fi
 # Assign the arguments to variables for clarity
 CONTAINER_NAME="$1"
 IMAGE_NAME="$2"
-PROJECT_DIR="/path/to/your/superodom"
-DATASET_DIR="/path/to/your/dataset"
+DATASET_DIR="../../LaserScan/output"
 
 # Launch the nvidia-docker container with the provided image name and tag
 docker run --privileged -it \

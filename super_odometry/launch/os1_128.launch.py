@@ -58,7 +58,12 @@ def generate_launch_description():
             "stderr": "screen",
         },
         parameters=[LaunchConfiguration("config_file"),
-            { "calibration_file": LaunchConfiguration("calibration_file"),
+            {
+                "calibration_file": LaunchConfiguration("calibration_file"),
+                "world_frame": LaunchConfiguration("world_frame"),
+                "world_frame_rot": LaunchConfiguration("world_frame_rot"),
+                "sensor_frame": LaunchConfiguration("sensor_frame"),
+                "sensor_frame_rot": LaunchConfiguration("sensor_frame_rot"),
         }],
     )
 
@@ -70,8 +75,13 @@ def generate_launch_description():
             "stderr": "screen",
         },
         parameters=[LaunchConfiguration("config_file"),
-            { "calibration_file": LaunchConfiguration("calibration_file"),
-             "map_dir": os.path.join(home_directory, "/path/to/your/pcd"),
+            {
+                "calibration_file": LaunchConfiguration("calibration_file"),
+                "world_frame": LaunchConfiguration("world_frame"),
+                "world_frame_rot": LaunchConfiguration("world_frame_rot"),
+                "sensor_frame": LaunchConfiguration("sensor_frame"),
+                "sensor_frame_rot": LaunchConfiguration("sensor_frame_rot"),
+                "map_dir": os.path.join(home_directory, "/path/to/your/pcd"),
         }],
         remappings=[
             ("laser_odom_to_init", LaunchConfiguration("odom_topic")),
@@ -86,7 +96,12 @@ def generate_launch_description():
             "stderr": "screen",
         },
         parameters=[LaunchConfiguration("config_file"),
-            { "calibration_file": LaunchConfiguration("calibration_file")
+            {
+                "calibration_file": LaunchConfiguration("calibration_file"),
+                "world_frame": LaunchConfiguration("world_frame"),
+                "world_frame_rot": LaunchConfiguration("world_frame_rot"),
+                "sensor_frame": LaunchConfiguration("sensor_frame"),
+                "sensor_frame_rot": LaunchConfiguration("sensor_frame_rot"),
         }],
     )
 

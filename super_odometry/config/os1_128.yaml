@@ -1,6 +1,6 @@
 /**:
   ros__parameters:
-    imu_topic: "/ouster/imu"
+    # imu_topic: "/ouster/imu"
     laser_topic: "/ouster/points"
     sensor: "ouster"
     use_imu_roll_pitch: false
@@ -47,4 +47,3 @@
         acc_w: 6.4356659353532566e-05          # accelerometer bias random work noise standard deviation.  #0.02
         gyr_w: 3.5640318696367613e-05       # gyroscope bias random work noise standard deviation.     #4.0e-5
         g_norm: 9.80511    # 0 means you need to provide both imu-camera and laser-camera extrinsic
-
