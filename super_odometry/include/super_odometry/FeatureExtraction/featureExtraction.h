@@ -37,7 +37,9 @@
 
 #include <mutex>
 
+#if defined(HAVE_LIVOX) && HAVE_LIVOX
 #include <livox_ros_driver2/msg/custom_msg.hpp>
+#endif
 #include "super_odometry/utils/superodom_utils.h"
 
 
@@ -126,7 +128,9 @@ namespace super_odometry {
 
         void laserCloudHandler(const sensor_msgs::msg::PointCloud2::SharedPtr laserCloudMsg);
 
+#if defined(HAVE_LIVOX) && HAVE_LIVOX
         void livoxHandler(const livox_ros_driver2::msg::CustomMsg::UniquePtr msg);
+#endif
 
         void uniformFeatureExtraction(const pcl::PointCloud<point_os::PointcloudXYZITR>::Ptr &pc_in, 
             pcl::PointCloud<pcl::PointXYZI>::Ptr &pc_out_surf, int skip_num, float block_range);
@@ -190,7 +194,9 @@ namespace super_odometry {
         rclcpp::Subscription<sensor_msgs::msg::PointCloud2>::SharedPtr subLaserCloud;
         rclcpp::Subscription<sensor_msgs::msg::Imu>::SharedPtr subImu;
         rclcpp::Subscription<nav_msgs::msg::Odometry>::SharedPtr subOdom;
+#if defined(HAVE_LIVOX) && HAVE_LIVOX
         rclcpp::Subscription<livox_ros_driver2::msg::CustomMsg>::SharedPtr subLivoxCloud;
+#endif
 
         // Publishers
         rclcpp::Publisher<sensor_msgs::msg::PointCloud2>::SharedPtr pubLaserCloud;

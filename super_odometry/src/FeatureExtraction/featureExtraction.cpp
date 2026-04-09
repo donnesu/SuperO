@@ -69,11 +69,14 @@ namespace super_odometry {
             subLaserCloud = this->create_subscription<sensor_msgs::msg::PointCloud2>(LASER_TOPIC, laser_qos, 
                     std::bind(&featureExtraction::laserCloudHandler, this,
                     std::placeholders::_1), sub_options);
-        } else if (config_.sensor == SensorType::LIVOX) {
+        }
+#if defined(HAVE_LIVOX) && HAVE_LIVOX
+        else if (config_.sensor == SensorType::LIVOX) {
             subLivoxCloud = this->create_subscription<livox_ros_driver2::msg::CustomMsg>(LASER_TOPIC, 20, 
                     std::bind(&featureExtraction::livoxHandler, this,
                     std::placeholders::_1), sub_options);
-        } //TODO: add this to config
+        }
+#endif
 
         if (!IMU_TOPIC.empty()) {
             subImu = this->create_subscription<sensor_msgs::msg::Imu>(
@@ -804,7 +807,7 @@ namespace super_odometry {
         m_buf.unlock();
     }
 
-
+#if defined(HAVE_LIVOX) && HAVE_LIVOX
     void featureExtraction::livoxHandler(const livox_ros_driver2::msg::CustomMsg::UniquePtr msg)
     {   
         frameCount = frameCount + 1;
@@ -854,6 +857,7 @@ namespace super_odometry {
 
         m_buf.unlock();
     }
+#endif
 
     void featureExtraction::manageLidarBuffer(
         pcl::PointCloud<point_os::PointcloudXYZITR>::Ptr pointCloud, 

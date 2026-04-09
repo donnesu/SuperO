@@ -8,6 +8,7 @@ set(CMAKE_MODULE_PATH ${PROJECT_SOURCE_DIR}/cmake)
 SET(TBB_INCLUDE_DIR "/usr/include/tbb")
 add_compile_options(-Wall -Wextra -Wpedantic -Wunused-parameter)
 add_definitions(-DROOT_DIR="${CMAKE_CURRENT_SOURCE_DIR}/")
+add_definitions(-DHAVE_LIVOX=0)
 
 
 
@@ -51,7 +52,6 @@ find_package(pcl_conversions REQUIRED)
 find_package(Ceres REQUIRED)
 find_package(GTSAM REQUIRED QUIET)
 find_package(TBB REQUIRED)
-find_package(livox_ros_driver2 REQUIRED)
 
 # Include directories
 include_directories(
@@ -63,7 +63,6 @@ include_directories(
   ${TBB_INCLUDE_DIR}
   ${Sophus_INCLUDE_DIRS}
   ${pcl_conversions_INCLUDE_DIRS}
-  ${livox_ros_driver2_INCLUDE_DIRS}
 )
 
 # Link directories
@@ -112,7 +111,6 @@ ament_target_dependencies(SuperOdomLib
   super_odometry_msgs
   visualization_msgs
   pcl_conversions
-  livox_ros_driver2
 )
 target_link_libraries(SuperOdomLib
   ${PCL_LIBRARIES}
@@ -133,7 +131,7 @@ target_link_libraries(imu_preintegration_node
 
 # Feature Extraction node
 add_executable(feature_extraction_node src/featureExtraction_node.cpp)
-ament_target_dependencies(feature_extraction_node rclcpp nav_msgs sensor_msgs super_odometry_msgs livox_ros_driver2)
+ament_target_dependencies(feature_extraction_node rclcpp nav_msgs sensor_msgs super_odometry_msgs)
 target_link_libraries(feature_extraction_node 
   ${PCL_LIBRARIES}
   ${TBB_LIBRARIES}

@@ -35,11 +35,11 @@ def generate_launch_description():
     )
     world_frame_arg = DeclareLaunchArgument(
         "world_frame",
-        default_value="odom",
+        default_value="world",
     )
     world_frame_rot_arg = DeclareLaunchArgument(
         "world_frame_rot",
-        default_value="odom_rot",
+        default_value="world_rot",
     )
     sensor_frame_arg = DeclareLaunchArgument(
         "sensor_frame",
