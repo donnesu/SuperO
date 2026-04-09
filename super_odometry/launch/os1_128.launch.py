@@ -35,11 +35,11 @@ def generate_launch_description():
     )
     world_frame_arg = DeclareLaunchArgument(
         "world_frame",
-        default_value="map",
+        default_value="odom",
     )
     world_frame_rot_arg = DeclareLaunchArgument(
         "world_frame_rot",
-        default_value="map_rot",
+        default_value="odom_rot",
     )
     sensor_frame_arg = DeclareLaunchArgument(
         "sensor_frame",
@@ -58,12 +58,7 @@ def generate_launch_description():
             "stderr": "screen",
         },
         parameters=[LaunchConfiguration("config_file"),
-            {
-                "calibration_file": LaunchConfiguration("calibration_file"),
-                "world_frame": LaunchConfiguration("world_frame"),
-                "world_frame_rot": LaunchConfiguration("world_frame_rot"),
-                "sensor_frame": LaunchConfiguration("sensor_frame"),
-                "sensor_frame_rot": LaunchConfiguration("sensor_frame_rot"),
+            { "calibration_file": LaunchConfiguration("calibration_file"),
         }],
     )
 
@@ -75,13 +70,8 @@ def generate_launch_description():
             "stderr": "screen",
         },
         parameters=[LaunchConfiguration("config_file"),
-            {
-                "calibration_file": LaunchConfiguration("calibration_file"),
-                "world_frame": LaunchConfiguration("world_frame"),
-                "world_frame_rot": LaunchConfiguration("world_frame_rot"),
-                "sensor_frame": LaunchConfiguration("sensor_frame"),
-                "sensor_frame_rot": LaunchConfiguration("sensor_frame_rot"),
-                "map_dir": os.path.join(home_directory, "/path/to/your/pcd"),
+            { "calibration_file": LaunchConfiguration("calibration_file"),
+             "map_dir": os.path.join(home_directory, "/path/to/your/pcd"),
         }],
         remappings=[
             ("laser_odom_to_init", LaunchConfiguration("odom_topic")),
@@ -96,12 +86,7 @@ def generate_launch_description():
             "stderr": "screen",
         },
         parameters=[LaunchConfiguration("config_file"),
-            {
-                "calibration_file": LaunchConfiguration("calibration_file"),
-                "world_frame": LaunchConfiguration("world_frame"),
-                "world_frame_rot": LaunchConfiguration("world_frame_rot"),
-                "sensor_frame": LaunchConfiguration("sensor_frame"),
-                "sensor_frame_rot": LaunchConfiguration("sensor_frame_rot"),
+            { "calibration_file": LaunchConfiguration("calibration_file")
         }],
     )
 
