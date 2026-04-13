@@ -1,6 +1,6 @@
 /**:
   ros__parameters:
-    # imu_topic: "/ouster/imu"
+    imu_topic: "/ouster/imu"   # set "" to force LiDAR-only mode
     laser_topic: "/ouster/points"
     sensor: "ouster"
     use_imu_roll_pitch: false

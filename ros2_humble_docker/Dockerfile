@@ -82,7 +82,8 @@ RUN git clone https://github.com/borglab/gtsam.git && \
           -DGTSAM_BUILD_WITH_MARCH_NATIVE=OFF \
            .. && \
     make -j6 && \
-    sudo make install
+    sudo make install && \
+    sudo ldconfig
 
 
 RUN /bin/bash -c '. /opt/ros/humble/setup.bash;'
@@ -101,7 +102,6 @@ RUN chmod 755 /ros_entrypoint.sh
 ENTRYPOINT ["/ros_entrypoint.sh"]
 
 CMD ["bash"]
-
 
 
 

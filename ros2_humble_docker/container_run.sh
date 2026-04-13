@@ -19,7 +19,16 @@ fi
 # Assign the arguments to variables for clarity
 CONTAINER_NAME="$1"
 IMAGE_NAME="$2"
-DATASET_DIR="../../LaserScan/output"
+DATASET_DIR="../../src/LaserScan/output"
+IPC_MODE="${IPC_MODE:-host}"
+SHM_SIZE="${SHM_SIZE:-4gb}"
+
+DOCKER_IPC_ARGS=()
+if [ "$IPC_MODE" = "host" ]; then
+  DOCKER_IPC_ARGS+=(--ipc=host)
+else
+  DOCKER_IPC_ARGS+=(--ipc="$IPC_MODE" --shm-size="$SHM_SIZE")
+fi
 
 # Launch the nvidia-docker container with the provided image name and tag
 docker run --privileged -it \
@@ -30,8 +39,7 @@ docker run --privileged -it \
            --volume="$DATASET_DIR:/root/data" \
            --volume=/tmp/.X11-unix:/tmp/.X11-unix:rw \
            --net=host \
-           --ipc=host \
-           --shm-size=4gb \
+           "${DOCKER_IPC_ARGS[@]}" \
            --name="$CONTAINER_NAME" \
            --env="DISPLAY=$DISPLAY" \
            --rm \

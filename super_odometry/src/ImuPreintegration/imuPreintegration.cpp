@@ -39,10 +39,15 @@ namespace super_odometry {
         RCLCPP_INFO(this->get_logger(), "[SuperOdometry::imuPreintegration] use_imu_rol_pitch:  %d", config_.use_imu_roll_pitch);
 
         //subscribe and publish relevant topics
-        subImu = this->create_subscription<sensor_msgs::msg::Imu>(
-            IMU_TOPIC, imu_qos,
-            std::bind(&imuPreintegration::imuHandler, this,
-                        std::placeholders::_1), sub_options);
+        if (!IMU_TOPIC.empty()) {
+            subImu = this->create_subscription<sensor_msgs::msg::Imu>(
+                IMU_TOPIC, imu_qos,
+                std::bind(&imuPreintegration::imuHandler, this,
+                            std::placeholders::_1), sub_options);
+        } else {
+            RCLCPP_WARN(this->get_logger(),
+                        "[SuperOdometry::imuPreintegration] IMU topic is empty. IMU preintegration will stay idle.");
+        }
         subLaserOdometry = this->create_subscription<nav_msgs::msg::Odometry>(
             ProjectName+"/laser_odometry", 5,
             std::bind(&imuPreintegration::laserodometryHandler, this,
@@ -546,7 +551,6 @@ namespace super_odometry {
     
     // 1. Pre-process IMU data
     sensor_msgs::msg::Imu thisImu = imuConverter(*imu_raw);
-    assert(imu_raw->linear_acceleration.x != thisImu.linear_acceleration.x);
 
     // 2. Handle IMU initialization for LIVOX sensor
     if (!handleIMUInitialization(imu_raw, thisImu)) {
